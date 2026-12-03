@@ -40,10 +40,10 @@ body:
     attributes:
       label: Severity
       options:
-        - P0 - Critical
-        - P1 - High
-        - P2 - Medium
-        - P3 - Low
+        - P0-Critical
+        - P1-High
+        - P2-Medium
+        - P3-Low
     validations:
       required: true
 
@@ -52,10 +52,10 @@ body:
     attributes:
       label: Priority
       options:
-        - P1 - Urgent
-        - P2 - High
-        - P3 - Medium
-        - P4 - Low
+        - P1-Urgent
+        - P2-High
+        - P3-Medium
+        - P4-Low
     validations:
       required: true
 
@@ -83,7 +83,7 @@ body:
     attributes:
       label: Defect Area
       options:
-        - Web UI
+        - Web
         - API
         - Data
     validations:
