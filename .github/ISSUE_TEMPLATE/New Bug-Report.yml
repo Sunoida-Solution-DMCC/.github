@@ -1,7 +1,7 @@
 name: Bug-Report
 description: Report a defect or unexpected behavior
-title: 
-labels: ["bug", "needs-triage"]
+type: Bug
+labels: ["defect", "needs-triage"]
 body:
   - type: dropdown
     id: severity
