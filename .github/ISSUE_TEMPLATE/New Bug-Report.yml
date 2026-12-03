@@ -3,6 +3,38 @@ description: Report a defect or unexpected behavior
 type: Bug
 labels: ["defect", "needs-triage"]
 body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Defect Description
+      description: Clear and concise summary of the defect.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: Clear steps to reproduce the defect, with relevant test data if required.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      placeholder: What should have happened?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      placeholder: What actually happened?
+    validations:
+      required: true
+
   - type: dropdown
     id: severity
     attributes:
@@ -68,37 +100,5 @@ body:
         - Database
         - Performance
         - Security
-    validations:
-      required: true
-
-  - type: textarea
-    id: description
-    attributes:
-      label: Defect Description
-      description: Clear and concise summary of the defect.
-    validations:
-      required: true
-
-  - type: textarea
-    id: steps
-    attributes:
-      label: Steps to Reproduce
-      placeholder: Clear steps to reproduce the defect, with relevant test data if required.
-    validations:
-      required: true
-
-  - type: textarea
-    id: expected
-    attributes:
-      label: Expected Behavior
-      placeholder: What should have happened?
-    validations:
-      required: true
-
-  - type: textarea
-    id: actual
-    attributes:
-      label: Actual Behavior
-      placeholder: What actually happened?
     validations:
       required: true
