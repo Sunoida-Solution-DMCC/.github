@@ -1,0 +1,19 @@
+name: Check PROJECT_TOKEN
+on: workflow_dispatch
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+    steps:
+      - run: |
+          if [ -z "$GH_TOKEN" ]; then echo "SECRET IS MISSING OR EMPTY"; exit 1; fi
+          echo "--- 1. Who does the token belong to?"
+          gh api user --jq .login
+          echo "--- 2. Can it read this repo?"
+          gh api repos/${{ github.repository }} --jq .full_name
+          echo "--- 3. Can it read the org issue fields?"
+          gh api orgs/Sunoida-Solution-DMCC/issue-fields | head -c 400
+          echo "--- 4. Can it read issue field values on issue #1?"
+          gh api repos/${{ github.repository }}/issues/1/issue-field-values | head -c 400
