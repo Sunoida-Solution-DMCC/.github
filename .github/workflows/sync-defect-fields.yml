@@ -1,0 +1,57 @@
+name: Sync defect form values to issue fields
+on:
+  issues:
+    types: [opened, edited]
+
+jobs:
+  sync:
+    if: contains(github.event.issue.body, '### Severity')
+    runs-on: ubuntu-latest
+    env:
+      ORG: Sunoida-Solution-DMCC
+      REPO: ${{ github.repository }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+      ISSUE_BODY: ${{ github.event.issue.body }}
+      GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+    steps:
+      - run: |
+          gh api "orgs/$ORG/issue-fields" > fields.json
+          python3 - <<'EOF'
+          import json, os, re
+
+          norm = lambda s: re.sub(r"[\s]+", "", s).lower()
+          body = os.environ["ISSUE_BODY"]
+          raw = json.load(open("fields.json"))
+          fields = raw if isinstance(raw, list) else raw.get("issue_fields", raw.get("fields", []))
+
+          # form heading -> issue field name
+          mapping = {
+              "Severity": "Severity",
+              "Priority": "Priority",
+              "Environment": "Environment",
+              "Defect Area": "Area",
+              "Defect Type": "Defect Type",
+          }
+
+          values = []
+          for heading, fname in mapping.items():
+              m = re.search(r"###\s+" + re.escape(heading) + r"\s*\n+(.+)", body)
+              val = m.group(1).strip() if m else ""
+              if not val or val == "_No response_":
+                  continue
+              field = next((f for f in fields if f.get("name") == fname), None)
+              if not field:
+                  print(f"Skipped {fname}: field not found")
+                  continue
+              # match option spelling ignoring spaces/case, if options are listed
+              for opt in field.get("options", []) or []:
+                  oname = opt.get("name") if isinstance(opt, dict) else str(opt)
+                  if norm(oname) == norm(val):
+                      val = oname
+                      break
+              values.append({"field_id": field["id"], "value": val})
+              print(f"Will set {fname} = {val}")
+
+          json.dump({"issue_field_values": values}, open("payload.json", "w"))
+          EOF
+          gh api -X POST "repos/$REPO/issues/$ISSUE_NUMBER/issue-field-values" --input payload.json
