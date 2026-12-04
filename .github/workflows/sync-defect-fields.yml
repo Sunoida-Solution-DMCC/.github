@@ -2,6 +2,10 @@ name: Sync defect form values to issue fields
 on:
   issues:
     types: [opened, edited]
+  workflow_call:
+    secrets:
+      PROJECT_TOKEN:
+        required: true
 
 jobs:
   sync:
