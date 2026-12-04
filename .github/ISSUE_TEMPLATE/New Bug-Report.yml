@@ -39,11 +39,7 @@ body:
     id: severity
     attributes:
       label: Severity
-      options:
-        - P0-Critical
-        - P1-High
-        - P2-Medium
-        - P3-Low
+      options: [P0-Critical, P1-High, P2-Medium, P3-Low]
     validations:
       required: true
 
@@ -51,11 +47,7 @@ body:
     id: priority
     attributes:
       label: Priority
-      options:
-        - P1-Urgent
-        - P2-High
-        - P3-Medium
-        - P4-Low
+      options: [P1 - Urgent, P2 - High, P3 - Medium, P4 - Low]
     validations:
       required: true
 
@@ -63,11 +55,7 @@ body:
     id: environment
     attributes:
       label: Environment
-      options:
-        - DEV
-        - QA
-        - UAT
-        - PROD
+      options: [DEV, QA, UAT, PROD]
     validations:
       required: true
 
@@ -82,10 +70,7 @@ body:
     id: area
     attributes:
       label: Defect Area
-      options:
-        - Web
-        - API
-        - Data
+      options: [Web, API, Data]
     validations:
       required: true
 
@@ -93,12 +78,6 @@ body:
     id: defect_type
     attributes:
       label: Defect Type
-      options:
-        - Functional
-        - UI/UX
-        - API/Integration
-        - Database
-        - Performance
-        - Security
+      options: [Functional, UI/UX, API / Integration, Performance, Security, DB]
     validations:
       required: true
