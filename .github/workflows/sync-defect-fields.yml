@@ -31,7 +31,7 @@ jobs:
               "Environment": "Environment",
               "Defect Area": "Area",
               "Defect Type": "Defect Type",
-              "Build / Version": "Build/Version"
+              "Build / Version": "Build / Version"
           }
 
           values = []
