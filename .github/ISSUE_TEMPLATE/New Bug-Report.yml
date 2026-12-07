@@ -78,6 +78,6 @@ body:
     id: defect_type
     attributes:
       label: Defect Type
-      options: [Functional, UI/UX, API / Integration, Performance, Security, Database]
+      options: [Functional, UI/UX, API / Integration, Performance, Security, DB]
     validations:
       required: true
